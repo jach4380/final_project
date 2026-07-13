@@ -9,7 +9,7 @@ using namespace std;
 class Location {
 private:
     string name;
-    string activityType; // "Monster", "School", "Clean", "Shop"
+    string questType; // "Monster", "School", "Clean", "Shop"
 
 public:
     Location();

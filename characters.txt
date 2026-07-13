@@ -1,0 +1,5 @@
+# ClassName  Mana  Strength  HP  Speed  SpecialAbility
+Warrior 20 80 120 50  Shield_Bash
+Mage 100 15 75 60  Vollangriff
+Cleric 60 18 90 60  Holy_Water
+Rogue 14 10 40 80  Shadowstrike

@@ -1,18 +1,23 @@
 //RPG Midevil
 #include "Character.h"
+#include "Location.h"
 #include <iostream> 
+#include <fstream> 
+#include <sstream> 
 #include <string>
 #include <cassert>
+#include <cstdlib>
+#include <vector>
 
 using namespace std; 
 
 Character::Character(string n, string c, int m, int s, int h, int sp){
     name = n; 
     className = c; 
-    mana = m;        // Fixed comma operator
+    mana = m;        
     maxMana = m; 
     strength = s; 
-    hp = h;          // Fixed comma operator
+    hp = h;          
     maxHP = h; 
     speed = sp; 
     gold = 30; 
@@ -21,6 +26,35 @@ Character::Character(string n, string c, int m, int s, int h, int sp){
 
     assert(hp > 0 && "Character must start with positive HP!");
     assert(mana >= 0 && "Mana cannot be negative!");
+}
+
+bool Character::loadFromConfig(string nameInput, string classTarget){
+    ifstream file("characters.txt");
+    if(!file.is_open()){
+        cerr << "Error opening characters.txt file!\n";
+        return false; 
+    }
+
+    string line; 
+    while (getline(file, line)){
+        if(line.empty() || line[0] == '#'); 
+        stringstream ss(line); 
+        string fileClassName; 
+        ss >> fileClassName; 
+
+        if(fileClassName == classTarget){
+            name = nameInput; 
+            className = fileClassName; 
+            ss >> mana >> strength >> hp >> speed; 
+            maxMana = mana; 
+            maxHP = hp; 
+            gold = 30 ; 
+            scrolls = 0; 
+            isAlive = true; 
+            return true; 
+        }
+    }
+    return false; 
 }
 
 string Character::getAbilityDescription(){
@@ -55,6 +89,17 @@ void Character::useSpecialAbility(){
     }
 }
 
+void Character::modifyGold(int amount){
+    gold += amount; 
+    if(gold < 0){
+        gold = 0; 
+    }
+}
+
+void Character::addScroll(){
+    scrolls++; 
+}
+
 string Character::getName(){
     return name; 
 }
@@ -75,19 +120,94 @@ void Character::showStats(){
     cout << "Strength: " << strength << endl;
     cout << "Speed: " << speed<< endl;
     cout << "Special Ability: " << getAbilityDescription() << endl;
+    cout << endl;
+    cout << "Gold: " << gold << endl;
+    cout << "Scrolls: " << scrolls << " /7" << endl;
     cout << "=========================" << endl;
 }
-void Character::rest(){ 
-    hp = maxHP; 
-    mana = maxMana; 
-    cout << name << " rested and ate. HP and Mana fully replenished!" << endl;
+void Character::rest(int innCost){ 
+    if(gold >= innCost){
+        gold -= innCost; 
+        hp = maxHP; 
+        mana = maxMana; 
+        cout << name << " rested and ate. HP and Mana fully replenished!" << endl;
+    }else{
+        cout << name << " doesn't have enought gold (" << gold << "/" << innCost <<"g) to rest here!" << endl;
+    }
 }
 
-// Fixed: Added Class scopes to your subclass constructors
-Warrior::Warrior(string n) : Character(n, "Warrior", 20, 80, 120, 50){}
-Mage::Mage(string n) : Character(n, "Mage", 100, 15, 75, 60){}
-Cleric::Cleric(string n) : Character(n, "Cleric/Priest", 60, 18, 90, 60){}
-Rogue::Rogue(string n) : Character(n, "Rogue", 14, 10, 40, 80){}
+void Character::executeQuestEffects(string questType, int rewardGold, bool foundScroll){
+    if(questType == "Hunting"){
+        hp -= 25; 
+        mana -= 10;
+        cout << name << " lost 25 HP and 10 Mana clearing monsters." << endl;
+        if(hp <= 0){
+            hp = 0; 
+            isAlive = false; 
+            cout << name << " has fallen in combat!" << endl;
+            return; 
+        }
+    }
+    else if(questType == "School"){
+        strength += 5; 
+        maxMana += 15; 
+        mana = maxMana; 
+        cout << name << " studied hard! Stats permanently upgraded!" << endl;
+    }
+    else if(questType == "Cleaning"){
+        cout << name << " completed chores smoothly. No health or mana depleted." << endl;
+    }
+
+    modifyGold(rewardGold);
+    if(foundScroll){
+        addScroll(); 
+        cout << "✨" << name << " found a legendary Scroll! ✨" << endl;
+    }
+}
+
+string Character::getNPCConfigHint(string locationName){
+    ifstream file ("npcs.txt");
+    if(!file.is_open()){
+        return "No hints available."; 
+    }
+
+    string line; 
+    while (getline(file, line)){
+        if(line.empty() || line[0] == '#') continue; 
+            stringstream ss(line);
+            string currentLoc, npcName, hintText; 
+            ss >> currentLoc >> npcName >> hintText; 
+        if(currentLoc == locationName){
+            for(size_t i = 0; i < hintText.length(); i++){
+                if(hintText[i] == '-'){
+                    hintText[i] = ' ';
+                }
+            }
+            return npcName + "whispers: \"" + hintText + "\"";
+        }
+    }
+    return "The locals don't have any advice for this zone.";
+    
+}
+
+void Character::handleAdventureTurn(vector<Location> worldMap){
+    cout << "\n--- Detination Board ---" << endl;
+    for(size_t i = 0; i < worldMap.size(); i++){
+        cout << (i + 1) << ". " << worldMap[i].name << " (Quest: " << worldMap[i].questType << ")" << endl;    
+    }
+    cout << "Choose destination (1-" << worldMap.size() << "): ";
+    int locIdx; 
+    cin >> locIdx; 
+    locIdx--; 
+
+    if(locIdx < 0 || locIdx >= (int)worldMap.size()){
+        cout << "Invalid location selected! Turn skipped." << endl;
+        return;
+    }
+
+    Location currentLoc = worldMap[locIdx];
+    cout << "Traveling to " << currentLoc.name << endl;
+}
 
 void startAdventure(Character player){
     cout << "Your adventure to Ländereien awaits!" << endl;

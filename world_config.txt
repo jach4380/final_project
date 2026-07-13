@@ -1,0 +1,8 @@
+# LocationName  Cost  ScrollChance  Quest  QuestReward
+Town_of_Augsberg  10  5  Cleaning_Status  15
+Oakhaven_Village
+Magic_Academy  0  2  School  0 
+Monsters_Den  25  10  Hunting  60
+Ancient_Ruins  50  15  Hunting  100 
+Demon_Castle  0  0  Boss_Battle 500
+

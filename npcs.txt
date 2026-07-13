@@ -1,0 +1,14 @@
+# LocationName | NPC_Type | NPC_Name | Dialogue | Hint?  
+Town_of_Augsberg | Inn_Keeper | Voll  | Welcome Adventurer come here to rest and eat! | Yes
+Town_of_Augsberg | Shopkeeper | Helferin | Do you desire anything? | Yes
+Oakhaven_Village | Inn_Keeper | Lector | Welcome Adventurer come here to rest and eat! | Yes
+Oakhaven_Village | Shopkeeper | Anbieter | Do you desire anything? | Yes 
+Magic_Academy | Professor | Sensei | Use your senses. Achieve this exam. | Yes 
+Magic_Academy | Professor | Genau | Let see what you have? | Yes
+Norms_Castle | Bulter | Giesle | Help me serve the family| Yes 
+Norms_Castle | Maid | Nancy | Come and Clean! | Yes
+Norms_Castle | Castellan | Norm | Come and Dine here as long as you fulfill your duties | No 
+Rheingaus_Vineyard | Vintner | Rheingaus | Please help press grapes out to make wine? | No
+Monsters_Den | Monster | Rasant | How strong are you? You are a little weakling! | No 
+Smokey_Forest | Monster | Fetzig | Try to get me! You can't fly! | No
+Demon_Castle | Monster | Demon_King | Come and try to defeat me! | No 

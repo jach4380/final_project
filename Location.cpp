@@ -22,7 +22,7 @@ Character Location::executeQuest(Character player) { // Fixed: Changed void to C
     if (activityType == "Monster") {
         cout << "You fought a vicious monster! Lost 20 HP, earned 40 Gold!" << endl;
         player.modifyHP(-20); // Saves the returned character state
-        player.addGold(40);
+        player.modifyGold(40);
     } 
     else if (activityType == "School") {
         cout << "You attended classes. Your intellect shines! Found 1 Scroll." << endl;
@@ -30,12 +30,12 @@ Character Location::executeQuest(Character player) { // Fixed: Changed void to C
     } 
     else if (activityType == "Clean") {
         cout << "You did mundane cleaning chores safely. Earned 15 Gold!" << endl;     
-        player.addGold(15);
+        player.modifyGold(15);
     } 
     else if (activityType == "Shop") {
         cout << "Checking the shelves... You bought food and found a hidden Grimoire scroll!" << endl;
         player.addScroll();
-        player.addGold(-10);
+        player.modifyGold(-10);
     }
 
     return player; 
