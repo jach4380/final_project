@@ -1,4 +1,5 @@
 #include "RiddleManager.h"
+#include "Character.h"
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -28,26 +29,43 @@ bool RiddleManager::loadRiddles() {
             }
         }
     }
+    file.close(); 
     return true;
 }
 
-bool RiddleManager::askRiddle() {
+RiddleResult RiddleManager::askRiddle(Character player) {
+    RiddleResult result{false, player}; 
+    // result.playerState = player; 
+    // result.isCorrect = false; 
     if (riddlePool.empty()) {
         cout << "[No riddles loaded! passing challenge]" << endl;
-        return true;
+        return result;
     }
 
     int index = rand() % riddlePool.size();
     cout << "\n[Riddle Encountered!]" << endl;
     cout << "Question: " << riddlePool[index].question << endl;
+    
+    if(result.playerState.getHints() > 0){
+        cout << "Would you like to use a hint? (" << result.playerState.getHints() << "remaining) [y / n]: ";
+        char choice; 
+        cin >> choice; 
+        if(choice == 'y' || choice == 'Y'){
+            result.playerState.useHint(); //Updates the state inside our result struct
+            string ans = riddlePool[index].answer; 
+            cout << "[HINT]: The answer starts with " << ans[0] << " and is " << ans.length() << " letters long." << endl;
+        }
+    }
+
     cout << "Your Answer: ";
     string input;
     cin >> input;
 
-    if (input == riddlePool[idx].answer) {
+    if (input == riddlePool[index].answer) {
         cout << "Correct!" << endl;
-        return true;
+        result.isCorrect = true;
+    }else{
+    cout << "Incorrect! (Answer was:" << riddlePool[index].answer << ")" << endl;
     }
-    cout << "Incorrect!" << endl;
-    return false;
+    return result;
 }

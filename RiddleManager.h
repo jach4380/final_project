@@ -3,12 +3,17 @@
 
 #include <string>
 #include <vector>
+#include "Character.h"
 
 using namespace std; 
 
 struct Riddle {
     string question;
     string answer;
+};
+struct RiddleResult{
+    bool isCorrect; 
+    Character playerState; 
 };
 
 class RiddleManager {
@@ -19,6 +24,7 @@ private:
 public:
     RiddleManager();
     bool askRiddle();
+    RiddleResult askRiddle(Character player);
 };
 
 #endif

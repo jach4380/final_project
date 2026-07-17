@@ -1,0 +1,16 @@
+Map: 
+                                           
+            [Magic_Academy]                               
+                    |        [Gerry_Carpentry]                       
+                    |              |
+    [Garnz_Beach] ------ [Anderson_Farm]
+                    |          |
+                    |          |-----[Rheingaus_Vineyard] ----- [Monsters_Den]
+                [Town_Square]     
+                    |           
+[Norms_Castle]------| ---- [Oakhaven_Inn] -----
+                    |                          / 
+              [Smokey_Forest]                 /  
+                      |            [Schwer_Mountains]
+                      |
+                [Demon_Castle]
